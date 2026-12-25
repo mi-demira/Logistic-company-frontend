@@ -3,7 +3,7 @@ import { extractApiErrorMessage } from '../api/httpErrors';
 
 //връзване с общия адрес, и сглобяване на адреса с template literal
 import { API_BASE_URL } from '../api/ApiConfig';
-const API_URL = `${API_BASE_URL}/auth/login`;
+const API_URL = `${API_BASE_URL}/api/auth/login`;
 
 //подаване на функция, която ще се дефинира в app.js / какво става след успешен вход?
 export const LoginPage =({afterLogIn})=>
@@ -19,7 +19,6 @@ export const LoginPage =({afterLogIn})=>
     //функция която приема input на username и password - async, може да чака заявка http, но да не замръзява interface
     const handleInput = async(e) =>
     {
-    e.preventDefault();
     const credentials={
     username: username.trim(), //маха излишните интервали 
     password};

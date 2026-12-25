@@ -6,7 +6,7 @@ import { API_BASE_URL } from '../api/ApiConfig';
 const API_URL = `${API_BASE_URL}/api/auth/login`;
 
 //подаване на функция, която ще се дефинира в app.js / какво става след успешен вход?
-export const LoginPage =({afterLogIn})=>
+export const LoginPage =({afterLogIn , onSwitchToRegister})=>
 {
     //полета които ще се покажат, за вкарване на данни - state and setter func
     const[username,setUsername]=useState("")
@@ -64,9 +64,11 @@ export const LoginPage =({afterLogIn})=>
     }
 
     return (
+      //формата прихваща изпращането
     <form onSubmit={handleInput} noValidate>
       <div>
         <label htmlFor="username">Username</label>
+        {/*контролиран инпут, ст-ст от useState, промяна чрез onChange*/}
         <input
           id="username"
           type="text"
@@ -89,11 +91,16 @@ export const LoginPage =({afterLogIn})=>
         />
       </div>
 
+{/*условно рендериране ако има грешка - в параграф*/}
       {error && <p role="alert">{error}</p>}
-
+{/*Сменя текста и се заключва при зареждане*/}
       <button type="submit" disabled={loading}>
         {loading ? 'Влизане...' : 'Log in!'}
       </button>
+
+{/*бутон за регистриране, тип бутон за да не се задейства sbubmit на формата
+При натискане да се отваря register page*/}
+      <button type="button" onClick={onSwitchToRegister}>Register</button>
     </form>
   );
 

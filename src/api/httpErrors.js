@@ -3,19 +3,22 @@
 
 export const getDefaultErrorByStatus = (status) => {
   switch (status) {
-    case 400:
+   case 400:
+      return 'Invalid request data. Please check your input fields.';
     case 401:
       return 'Invalid credentials or missing authentication.';
     case 403:
       return 'You do not have permission to access this resource.';
     case 404:
       return 'Requested service was not found.';
+    case 409:
+      return 'A record with these details already exists.';
     case 429:
       return 'Too many requests. Please try again later.';
     default:
       return status >= 500
         ? 'Server error. Please try again.'
-        : 'Request failed.';
+        : 'Request failed.';;
   }
 };
 
